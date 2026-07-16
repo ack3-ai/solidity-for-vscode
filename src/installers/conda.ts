@@ -14,13 +14,9 @@ import {
     WAKE_MIN_VERSION,
     WAKE_RECOMMENDED_VERSION,
     WAKE_MAX_VERSION,
-    ANVIL_MIN_VERSION,
-    ANVIL_RECOMMENDED_VERSION,
-    ANVIL_MAX_VERSION,
     checkVersionStatus
 } from './installerInterface';
 import { JSONClient } from 'google-auth-library/build/src/auth/googleauth';
-import * as semver from 'semver';
 
 class AnonymousAuthClient extends GoogleAuth {
     async getClient(): Promise<Compute | JSONClient | JSONClient> {
@@ -309,21 +305,6 @@ export class CondaInstaller implements Installer {
             );
             this.analytics.setWakeVersionStatus(wakeStatus);
 
-            try {
-                const anvilVersion = this.getAnvilVersion();
-                this.analytics.setAnvilVersion(anvilVersion);
-                const anvilStatus = checkVersionStatus(
-                    anvilVersion,
-                    ANVIL_MIN_VERSION,
-                    ANVIL_RECOMMENDED_VERSION,
-                    ANVIL_MAX_VERSION
-                );
-                this.analytics.setAnvilVersionStatus(anvilStatus);
-            } catch (err) {
-                // Anvil not installed or not available
-                console.log('Anvil not found', err);
-            }
-
             return;
         } else {
             this.analytics.setWakeVersion(currentVersion);
@@ -334,21 +315,6 @@ export class CondaInstaller implements Installer {
                 WAKE_MAX_VERSION
             );
             this.analytics.setWakeVersionStatus(wakeStatus);
-
-            try {
-                const anvilVersion = this.getAnvilVersion();
-                this.analytics.setAnvilVersion(anvilVersion);
-                const anvilStatus = checkVersionStatus(
-                    anvilVersion,
-                    ANVIL_MIN_VERSION,
-                    ANVIL_RECOMMENDED_VERSION,
-                    ANVIL_MAX_VERSION
-                );
-                this.analytics.setAnvilVersionStatus(anvilStatus);
-            } catch (err) {
-                // Anvil not installed or not available
-                console.log('Anvil not found', err);
-            }
 
             promise.then(([latestFile, latestVersion]) => {
                 if (latestFile === undefined || latestVersion === undefined) {
@@ -382,15 +348,6 @@ export class CondaInstaller implements Installer {
                 });
             });
         }
-    }
-
-    private getAnvilVersion(): string {
-        const output = execaSync('anvil', ['--version']).stdout.trim();
-        const match = output.match(/anvil Version: ([\d\.]+-?[\w]*)/);
-        if (match && match[1]) {
-            return semver.clean(match[1]) || match[1];
-        }
-        return output;
     }
 
     private getCertifiPath(): string | undefined {

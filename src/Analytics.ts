@@ -1,7 +1,5 @@
 import * as vscode from 'vscode';
 import * as env from './env';
-import appState from './sake/state/shared/AppState';
-import { extensionState } from './sake/state/shared/ExtensionState';
 import { VersionStatus } from './installers/installerInterface';
 
 let appInsights = require('applicationinsights');
@@ -27,8 +25,6 @@ export class Analytics {
     telemetryLogger: vscode.TelemetryLogger | undefined;
     wakeVersion: string | undefined;
     wakeVersionStatus: VersionStatus | undefined;
-    anvilVersion: string | undefined;
-    anvilVersionStatus: VersionStatus | undefined;
     correctPythonPath: boolean | undefined;
     correctSysPath: boolean | undefined;
     installation: string | undefined;
@@ -52,8 +48,6 @@ export class Analytics {
         this.telemetryLogger = vscode.env.createTelemetryLogger(new TelemetrySender());
         this.wakeVersion = undefined;
         this.wakeVersionStatus = undefined;
-        this.anvilVersion = undefined;
-        this.anvilVersionStatus = undefined;
         this.correctPythonPath = undefined;
         this.correctSysPath = undefined;
 
@@ -68,14 +62,6 @@ export class Analytics {
 
     public setWakeVersionStatus(status: VersionStatus) {
         this.wakeVersionStatus = status;
-    }
-
-    public setAnvilVersion(version: string) {
-        this.anvilVersion = version;
-    }
-
-    public setAnvilVersionStatus(status: VersionStatus) {
-        this.anvilVersionStatus = status;
     }
 
     public setCorrectPythonPath(correct: boolean) {
@@ -110,9 +96,7 @@ export class Analytics {
             'common.nodeArch': process.arch,
             installation: this.installation,
             'wake.version': this.wakeVersion || 'unknown',
-            'wake.versionStatus': this.wakeVersionStatus || 'unknown',
-            'anvil.version': this.anvilVersion || 'unknown',
-            'anvil.versionStatus': this.anvilVersionStatus || 'unknown'
+            'wake.versionStatus': this.wakeVersionStatus || 'unknown'
         });
     }
 
@@ -133,24 +117,11 @@ export class Analytics {
             installation: this.installation,
             'wake.version': this.wakeVersion || 'unknown',
             'wake.versionStatus': this.wakeVersionStatus || 'unknown',
-            'anvil.version': this.anvilVersion || 'unknown',
-            'anvil.versionStatus': this.anvilVersionStatus || 'unknown',
             error: error.toString().slice(-8100),
             correctPythonPath: this.correctPythonPath,
             correctSysPath: this.correctSysPath
         };
 
-        if (event === EventType.ERROR_SAKE) {
-            const app = appState.get();
-            data = {
-                ...data,
-                'sake.appstate.initializationState': app.initializationState,
-                'sake.appstate.isAnvilInstalled': app.isAnvilInstalled,
-                'sake.appstate.isWakeServerRunning': app.isWakeServerRunning,
-                'sake.appstate.isOpenWorkspace': app.isOpenWorkspace,
-                'sake.chainstate.currentChainId': extensionState.get().currentChainId
-            };
-        }
         this.telemetryLogger.logError(event, data);
     }
 }
@@ -174,6 +145,5 @@ export enum EventType {
     ERROR_WAKE_CONNECTION_CLOSE_RESTART = 'error_wake_connection_close_restart',
     ERROR_WAKE_CONNECTION_CLOSE_DO_NOT_RESTART = 'error_wake_connection_close_do_not_restart',
     ERROR_WAKE_SERVER_SHOW_MESSAGE_ERROR = 'error_wake_server_show_message_error',
-    ERROR_WAKE_SERVER_LOG_MESSAGE_ERROR = 'error_wake_server_log_message_error',
-    ERROR_SAKE = 'error_sake'
+    ERROR_WAKE_SERVER_LOG_MESSAGE_ERROR = 'error_wake_server_log_message_error'
 }

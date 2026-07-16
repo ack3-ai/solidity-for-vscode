@@ -8,12 +8,6 @@ export const WAKE_MIN_VERSION = externalDeps.dependencies.wake.versions.minimum;
 export const WAKE_RECOMMENDED_VERSION = externalDeps.dependencies.wake.versions.recommended;
 export const WAKE_MAX_VERSION = externalDeps.dependencies.wake.versions.maximum;
 
-// Anvil version constraints
-// Source: external-dependencies.json
-export const ANVIL_MIN_VERSION = externalDeps.dependencies.anvil.versions.minimum;
-export const ANVIL_RECOMMENDED_VERSION = externalDeps.dependencies.anvil.versions.recommended;
-export const ANVIL_MAX_VERSION = externalDeps.dependencies.anvil.versions.maximum || undefined;
-
 export enum VersionStatus {
     compatible = 'compatible',
     warning = 'warning',

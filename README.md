@@ -6,18 +6,13 @@
 
 ![Solidity for VS Code](images/readme/solidity_wake.gif)
 
-Ethereum Solidity local node testing with security features for Visual Studio Code.
+Ethereum Solidity development with security features for Visual Studio Code.
 
-Develop, test, and secure Solidity smart contracts directly in Visual Studio Code with real-time security analysis, local node testing, and advanced debugging tools. Solidity (Wake) brings a Remix-like experience to your existing workflow with tools for compilation, deployment, and contract interaction on a local Ethereum network. Catch security risks early with built-in vulnerability detection, call graphs, and contract inheritance visualization without leaving VS Code.
+Develop and secure Solidity smart contracts directly in Visual Studio Code with real-time security analysis and advanced debugging tools. Catch security risks early with built-in vulnerability detection, call graphs, and contract inheritance visualization without leaving VS Code.
 
 This extension was built by a leading blockchain auditing firm that has worked with Lido, AAVE, Axelar, Safe, LayerZero, and more. It was developed for our professional needs and made open-source for a safer web3.
 
 Benefits:
-- [Test and interact with your smart contracts on an Ethereum local node](#test-and-interact-with-your-smart-contracts-on-an-ethereum-local-node)
-  - [Compile and deploy contracts](#compile-and-deploy-contracts)
-  - [Interact with contracts](#interact-with-contracts)
-  - [Fork mainnet or L2s to interact with onchain contracts](#forking-chain-and-fetching-contracts)
-  - [Native support for proxy contracts](#native-support-for-proxy-contracts)
 - [See vulnerabilities from static analysis in real-time](#see-vulnerabilities-from-static-analysis-in-real-time)
   - [Compilation Errors](#compilation-errors)
   - [See vulnerabilities from static analysis in real-time](#see-vulnerabilities-from-static-analysis-in-real-time-1)
@@ -30,28 +25,6 @@ Benefits:
   - [Contract Outline](#contract-outline)
   - [Code Lens](#code-lens)
   - [Graphs](#graphs)
-
-## Test and interact with your smart contracts on an Ethereum local node
-
-### Compile and deploy contracts
-
-Compile your contracts and deploy them on a local chain for testing
-
-![Compile and deploy contracts](images/readme/sake/1-compile-deploy.gif)
-
-### Interact with contracts
-
-Test your deployed contracts by interacting with them using function calls with different inputs
-
-![Interact with contracts](images/readme/sake/2-interact.gif)
-
-### Fork mainnet or L2s to interact with onchain contracts
-
-![Forking chain and fetching contracts](images/readme/sake/forking_chain_and_fetching_contracts.gif)
-
-### Native support for proxy contracts
-
-![Proxy support](images/readme/sake/proxy_support.gif)
 
 ## See vulnerabilities from static analysis in real-time
 

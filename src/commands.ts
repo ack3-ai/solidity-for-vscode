@@ -3,7 +3,6 @@ import * as vscode from 'vscode';
 import { URI, Position, LanguageClient, State } from 'vscode-languageclient/node';
 import * as os from 'os';
 import { GraphvizPreviewGenerator } from './graphviz/GraphvizPreviewGenerator';
-import { SakeContext } from './sake/context';
 
 const fs = require('fs');
 

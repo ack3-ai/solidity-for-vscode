@@ -3,7 +3,7 @@
     "displayName": "Solidity (Wake)",
     "version": "1.19.4",
     "publisher": "AckeeBlockchain",
-    "description": "Remix-like development in VS Code with real-time security analysis, advanced testing, and local node deployment. Compile, debug, and audit fast with Wake's vulnerability detection even in your Hardhat & Foundry workflows.",
+    "description": "Development in VS Code with real-time security analysis and advanced testing. Compile, debug, and audit fast with Wake's vulnerability detection even in your Hardhat & Foundry workflows.",
     "keywords": [
         "solidity",
         "ethereum",
@@ -390,46 +390,6 @@
                         "description": "Also include declarations in 'Go to references' results."
                     }
                 }
-            },
-            {
-                "title": "Deploy & Interact",
-                "order": 5,
-                "properties": {
-                    "Tools-for-Solidity.sake.autosave.enabled": {
-                        "type": "boolean",
-                        "default": true,
-                        "description": "Automatically save the state of deployed contracts and transactions after state-changing events like contract deployments or transactions. This ensures your chain state persists between VS Code sessions."
-                    },
-                    "Tools-for-Solidity.sake.autosave.delay": {
-                        "type": "integer",
-                        "default": 30,
-                        "description": "Number of seconds to wait after a state-changing event (like a transaction or deployment) before automatically saving the chain state. A delay helps batch multiple changes together and reduces disk writes."
-                    },
-                    "Tools-for-Solidity.sake.rpcUrls": {
-                        "type": "object",
-                        "additionalProperties": {
-                            "anyOf": [
-                                {
-                                    "type": "string"
-                                }
-                            ]
-                        },
-                        "default": {
-                            "1": "https://ethereum-rpc.publicnode.com",
-                            "10": "https://optimism-rpc.publicnode.com",
-                            "100": "https://gnosis-rpc.publicnode.com",
-                            "137": "https://polygon-bor-rpc.publicnode.com",
-                            "250": "https://fantom-rpc.publicnode.com",
-                            "5000": "https://mantle-rpc.publicnode.com",
-                            "8453": "https://base-rpc.publicnode.com",
-                            "42161": "https://arbitrum-one-rpc.publicnode.com",
-                            "42220": "https://celo-rpc.publicnode.com",
-                            "43114": "https://avalanche-c-chain-rpc.publicnode.com",
-                            "534352": "https://scroll-rpc.publicnode.com"
-                        },
-                        "description": "The default RPC URLs to use for the given chains."
-                    }
-                }
             }
         ],
         "languages": [
@@ -617,15 +577,6 @@
                 "title": "◉ Confidence: All"
             },
             {
-                "command": "Tools-for-Solidity.sake.compile",
-                "title": "Solidity Deploy & Interact: Compile"
-            },
-            {
-                "command": "Tools-for-Solidity.sake.show_history",
-                "title": "Solidity Deploy & Interact: Show Transaction History",
-                "icon": "$(history)"
-            },
-            {
                 "command": "Tools-for-Solidity.config.enable-prerelease",
                 "title": "Solidity: Enable Wake Prerelease",
                 "enablement": "!Tools-for-Solidity.Wake.prerelease"
@@ -634,11 +585,6 @@
                 "command": "Tools-for-Solidity.config.disable-prerelease",
                 "title": "Solidity:  Disable Wake Prerelease",
                 "enablement": "Tools-for-Solidity.Wake.prerelease"
-            },
-            {
-                "command": "Tools-for-Solidity.sake.copyFromResults",
-                "title": "Solidity: Copy From Results",
-                "icon": "$(copy)"
             },
             {
                 "command": "Tools-for-Solidity.detections.toggle_show_ignored",
@@ -657,18 +603,6 @@
                     "id": "tools-for-solidity",
                     "title": "Solidity: Errors & Detections",
                     "icon": "resources/icons/activity_bar_solidity.png"
-                },
-                {
-                    "id": "sake",
-                    "title": "Solidity: Deploy & Interact",
-                    "icon": "resources/icons/activity_bar_deploy_interact.png"
-                }
-            ],
-            "panel": [
-                {
-                    "id": "sake-output",
-                    "title": "Solidity: Transactions",
-                    "icon": ""
                 }
             ]
         },
@@ -681,19 +615,6 @@
                 {
                     "id": "solc-detections",
                     "name": "Compiler Errors"
-                }
-            ],
-            "sake": [
-                {
-                    "type": "webview",
-                    "id": "sake",
-                    "name": "Deploy & Interact"
-                }
-            ],
-            "sake-output": [
-                {
-                    "id": "sake-output",
-                    "name": "Transactions"
                 }
             ]
         },
@@ -728,22 +649,12 @@
                     "command": "Tools-for-Solidity.detections.force_recompile",
                     "when": "view == solc-detections",
                     "group": "navigation@3"
-                },
-                {
-                    "command": "Tools-for-Solidity.sake.show_history",
-                    "when": "view == sake-output",
-                    "group": "navigation"
                 }
             ],
             "view/item/context": [
                 {
                     "command": "Tools-for-Solidity.detections.open_docs",
                     "when": "view == wake-detections && viewItem == DETECTOR",
-                    "group": "inline"
-                },
-                {
-                    "command": "Tools-for-Solidity.sake.copyFromResults",
-                    "when": "view == sake-output && viewItem == copyable",
                     "group": "inline"
                 }
             ],
@@ -967,10 +878,6 @@
                 {
                     "command": "Tools-for-Solidity.detections.filter.confidence.low_selected",
                     "when": "false"
-                },
-                {
-                    "command": "Tools-for-Solidity.sake.copyFromResults",
-                    "when": "false"
                 }
             ]
         },
@@ -1031,18 +938,6 @@
                         ]
                     },
                     {
-                        "id": "sake",
-                        "title": "Deploy & Interact with Smart Contracts",
-                        "description": "Deploy & Interact view allows you to deploy, call, and test your contracts directly from VS Code.\n[Open Deploy and Interact](command:Tools-for-Solidity.open-sake-ui)",
-                        "media": {
-                            "image": "./resources/walkthrough/sake.png",
-                            "altText": "Deploy & Interact"
-                        },
-                        "completionEvents": [
-                            "onCommand:Tools-for-Solidity.open-sake-ui"
-                        ]
-                    },
-                    {
                         "id": "language-server",
                         "title": "Speed up your workflow with LSP features",
                         "description": "Solidity ships with a powerful language server which adds support for **CodeLens**, **Go to Definition**, **Find References**, and more.",
@@ -1071,14 +966,6 @@
             {
                 "view": "solc-detections",
                 "contents": ""
-            },
-            {
-                "view": "sake",
-                "contents": ""
-            },
-            {
-                "view": "sake-output",
-                "contents": "Transactions from the Deploy & Interact view will be displayed here."
             }
         ]
     },
@@ -1088,14 +975,11 @@
         "webpack-dev": "webpack --mode development --watch",
         "package": "webpack --mode production --devtool hidden-source-map",
         "test-compile": "tsc -p ./",
-        "build": "npm run build.webview && npm run build.extension",
-        "dev": "concurrently \"npm run build.extension.dev\" \"npm run build.webview.dev\"",
+        "build": "npm run build.extension",
+        "dev": "npm run build.extension.dev",
         "build.extension": "webpack --mode development",
         "build.extension.dev": "webpack --mode development --watch",
-        "build.webview": "cd src/sake/webview && npm run build",
-        "build.webview.dev": "cd src/sake/webview && npm run dev",
-        "clean-install": "npm run clean-install.webview && npm run clean-install.extension",
-        "clean-install.webview": "cd src/sake/webview && npm ci",
+        "clean-install": "npm run clean-install.extension",
         "clean-install.extension": "npm ci"
     },
     "devDependencies": {

@@ -13,15 +13,6 @@
                 "documentation": "https://ackee.xyz/wake/docs/latest/",
                 "pypi": "https://pypi.org/project/eth-wake/"
             }
-        },
-        "anvil": {
-            "name": "anvil",
-            "description": "Local Ethereum node from Foundry toolkit",
-            "versions": {
-                "minimum": "1.4.0",
-                "recommended": "1.4.0",
-                "maximum": null
-            }
         }
     }
 }

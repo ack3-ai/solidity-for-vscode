@@ -3,9 +3,6 @@ import { LanguageClient, State } from 'vscode-languageclient/node';
 import { Analytics } from '../Analytics';
 import { restartWakeClient } from '../commands';
 import {
-    ANVIL_MAX_VERSION,
-    ANVIL_MIN_VERSION,
-    ANVIL_RECOMMENDED_VERSION,
     VersionStatus,
     WAKE_MAX_VERSION,
     WAKE_MIN_VERSION,
@@ -108,12 +105,11 @@ export class WakeStatusBarProvider {
 
     private _getMostSevereStatus(): VersionStatus {
         const wakeStatus = this.analytics.wakeVersionStatus || VersionStatus.unknown;
-        const anvilStatus = this.analytics.anvilVersionStatus || VersionStatus.unknown;
 
-        if (wakeStatus === VersionStatus.error || anvilStatus === VersionStatus.error) {
+        if (wakeStatus === VersionStatus.error) {
             return VersionStatus.error;
         }
-        if (wakeStatus === VersionStatus.warning || anvilStatus === VersionStatus.warning) {
+        if (wakeStatus === VersionStatus.warning) {
             return VersionStatus.warning;
         }
         return VersionStatus.compatible;
@@ -126,23 +122,14 @@ export class WakeStatusBarProvider {
         const versionText = this.analytics.wakeVersion ? `${this.analytics.wakeVersion}` : '-';
         const installation = this._getCurrentInstallationMethodString();
         const installationText = installation ? `${installation}` : '-';
-        const anvilVersionText = this.analytics.anvilVersion || '-';
 
         const wakeStatusIcon = this._getVersionStatusIcon(this.analytics.wakeVersionStatus);
-        const anvilStatusIcon = this._getVersionStatusIcon(this.analytics.anvilVersionStatus);
         const wakeStatusMessage = this._getVersionStatusMessage(
             this.analytics.wakeVersionStatus,
             versionText,
             WAKE_MIN_VERSION,
             WAKE_RECOMMENDED_VERSION,
             WAKE_MAX_VERSION
-        );
-        const anvilStatusMessage = this._getVersionStatusMessage(
-            this.analytics.anvilVersionStatus,
-            anvilVersionText,
-            ANVIL_MIN_VERSION,
-            ANVIL_RECOMMENDED_VERSION,
-            ANVIL_MAX_VERSION
         );
 
         const mostSevereStatus = this._getMostSevereStatus();
@@ -158,8 +145,7 @@ export class WakeStatusBarProvider {
                         '*Wake LSP is running*',
                         '---',
                         `Wake Version: \`${versionText}\` ${wakeStatusIcon}${wakeStatusMessage}`,
-                        `Wake Installation Method: \`${installationText}\``,
-                        `Anvil Version: \`${anvilVersionText}\` ${anvilStatusIcon}${anvilStatusMessage}`
+                        `Wake Installation Method: \`${installationText}\``
                     ].join('\n\n')
                 );
 
@@ -182,8 +168,7 @@ export class WakeStatusBarProvider {
                         '*Click to restart client*',
                         '---',
                         `Wake Version: \`${versionText}\` ${wakeStatusIcon}${wakeStatusMessage}`,
-                        `Wake Installation Method: \`${installationText}\``,
-                        `Anvil Version: \`${anvilVersionText}\` ${anvilStatusIcon}${anvilStatusMessage}`
+                        `Wake Installation Method: \`${installationText}\``
                     ].join('\n\n')
                 );
                 this._statusBarItem.backgroundColor = new vscode.ThemeColor(
@@ -198,8 +183,7 @@ export class WakeStatusBarProvider {
                         '*Connecting to Wake LSP...*',
                         '---',
                         `Wake Version: \`${versionText}\` ${wakeStatusIcon}${wakeStatusMessage}`,
-                        `Wake Installation Method: \`${installationText}\``,
-                        `Anvil Version: \`${anvilVersionText}\` ${anvilStatusIcon}${anvilStatusMessage}`
+                        `Wake Installation Method: \`${installationText}\``
                     ].join('\n\n')
                 );
 

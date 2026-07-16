@@ -45,7 +45,6 @@ import { ClientMiddleware } from './ClientMiddleware';
 import { ClientErrorHandler } from './ClientErrorHandler';
 import { ExecaChildProcess, execa, execaSync } from 'execa';
 import { PrintersHandler } from './printers/PrintersHandler';
-import { activateSake, deactivateSake } from './sake/sake';
 import { GraphvizPreviewGenerator } from './graphviz/GraphvizPreviewGenerator';
 import pidtree = require('pidtree');
 import { CondaInstaller } from './installers/conda';
@@ -362,9 +361,6 @@ export async function activate(context: vscode.ExtensionContext) {
     // register formatter
     registerFormatter(context);
 
-    // activate Sake
-    activateSake(context, client);
-
     // check for foundry remappings
     watchFoundryRemappings();
 }
@@ -662,12 +658,6 @@ function registerCommands(outputChannel: vscode.OutputChannel, context: vscode.E
     );
 
     context.subscriptions.push(
-        vscode.commands.registerCommand('Tools-for-Solidity.open-sake-ui', async () => {
-            vscode.commands.executeCommand('workbench.view.extension.sake');
-        })
-    );
-
-    context.subscriptions.push(
         vscode.commands.registerCommand('Tools-for-Solidity.open_walkthrough', () => {
             vscode.commands.executeCommand(
                 `workbench.action.openWalkthrough`,
@@ -836,7 +826,6 @@ export async function deactivate() {
             }
         });
     }
-    deactivateSake();
 }
 
 function migrateConfig() {

@@ -7,9 +7,6 @@ import {
     WAKE_MIN_VERSION,
     WAKE_RECOMMENDED_VERSION,
     WAKE_MAX_VERSION,
-    ANVIL_MIN_VERSION,
-    ANVIL_RECOMMENDED_VERSION,
-    ANVIL_MAX_VERSION,
     checkVersionStatus
 } from './installerInterface';
 
@@ -87,15 +84,6 @@ export class PipxInstaller implements Installer {
         return execaSync('pipx', ['run', '--spec', 'eth-wake', 'wake', '--version']).stdout.trim();
     }
 
-    private getAnvilVersion(): string {
-        const output = execaSync('anvil', ['--version']).stdout.trim();
-        const match = output.match(/anvil Version: ([\d\.]+-?[\w]*)/);
-        if (match && match[1]) {
-            return match[1];
-        }
-        return output;
-    }
-
     private getCertifiPath(): string | undefined {
         try {
             return execaSync('pipx', [
@@ -168,21 +156,6 @@ export class PipxInstaller implements Installer {
                 WAKE_MAX_VERSION
             );
             this.analytics.setWakeVersionStatus(wakeStatus);
-
-            try {
-                const anvilVersion = this.getAnvilVersion();
-                this.analytics.setAnvilVersion(anvilVersion);
-                const anvilStatus = checkVersionStatus(
-                    anvilVersion,
-                    ANVIL_MIN_VERSION,
-                    ANVIL_RECOMMENDED_VERSION,
-                    ANVIL_MAX_VERSION
-                );
-                this.analytics.setAnvilVersionStatus(anvilStatus);
-            } catch (err) {
-                // Anvil not installed or not available
-                console.log('Anvil not found', err);
-            }
         } catch (err) {
             this.analytics.logCrash(EventType.ERROR_WAKE_INSTALL_PIPX, err);
             if (err instanceof Error) {
